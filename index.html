@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Message To Leela</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffe6ef;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+        position: relative;
+    }
+
+    /* Floating Hearts */
+    .hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0; left: 0;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .hearts span {
+        position: absolute;
+        color: #ff5c8a;
+        font-size: 22px;
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+        30% { opacity: 1; }
+        100% { transform: translateY(-20vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Letter + Envelope */
+    .wrapper {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+    }
+
+    .letter-container {
+        width: 260px;
+        height: 180px;
+        margin-bottom: 20px;
+        position: relative;
+        transition: 0.4s ease;
+    }
+
+    .envelope {
+        width: 100%;
+        height: 100%;
+        background: #ffb5c6;
+        border-radius: 10px;
+  
+        position: relative;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+
+    .envelope::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        left: 1px;
+        background: #ff8da8;
+        clip-path: polygon(0 0, 100% 0, 50% 55%);
+        transition: 0.5s;
+    }
+
+    .letter {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 85%;
+        height: 85%;
+        background: white;
+        transform: translate(-50%, -50%) translateY(40px);
+        opacity: 0;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: center;
+        transition: 0.5s ease;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .letter h2 {
+        margin: 0;
+        color: #ff3e6c;
+    }
+
+    .letter p {
+        margin-top: 12px;
+        font-size: 18px;
+        color: #333;
+    }
+
+    /* Open animation */
+    .open .envelope {
+        transform: translateY(40px);
+    }
+
+    .open .envelope::before {
+        transform: rotateX(180deg);
+        transform-origin: top;
+    }
+
+    .open .letter {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(-10px);
+    }
+
+    /* OPEN BUTTON */
+    .open-btn {
+        padding: 12px 24px;
+        background: #ff3e6c;
+        border: none;
+        border-radius: 30px;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+        transition: 0.2s;
+    }
+
+    .open-btn:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<div class="wrapper">
+    <div class="letter-container" id="letterBox">
+        <div class="envelope"></div>
+
+        <div class="letter">
+            <h2>Sorry Leela</h2>
+            <p>You’re the reason the moon hides behind clouds — it can’t handle competition. 🌙💗</p>
+        </div>
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">OPEN 💌</button>
+</div>
+
+<script>
+    function openLetter() {
+        document.getElementById('letterBox').classList.toggle('open');
+    }
+
+    /* Generate Floating Hearts */
+    const hearts = document.querySelector('.hearts');
+    for (let i = 0; i < 20; i++) {
+        let h = document.createElement('span');
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDelay = Math.random() * 5 + "s";
+        h.style.fontSize = (16 + Math.random() * 20) + "px";
+        hearts.appendChild(h);
+    }
+</script>
+
+</body>
+</html>
